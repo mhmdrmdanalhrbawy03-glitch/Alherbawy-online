@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مؤسسة الحرباوي - دهانات ومواد بناء وخدمات كهربائية</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts (Cairo) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #0a0e17;
+            --bg-card: #121824;
+            --bg-card-hover: #1a2233;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --primary: #f26522;
+            --primary-hover: #ff7838;
+            --secondary: #38bdf8;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --header-bg: rgba(10, 14, 23, 0.85);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            --badge-bg: rgba(242, 101, 34, 0.15);
+        }
+
+        [data-theme="light"] {
+            --bg-main: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-card-hover: #f1f5f9;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --primary: #f26522;
+            --primary-hover: #d95314;
+            --secondary: #0284c7;
+            --border-color: rgba(0, 0, 0, 0.08);
+            --header-bg: rgba(255, 255, 255, 0.9);
+            --shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            --badge-bg: rgba(242, 101, 34, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.7;
+            overflow-x: hidden;
+            padding-bottom: 60px;
+        }
+
+        /* Top Progress Bar */
+        .progress-container {
+            width: 100%;
+            height: 4px;
+            background: transparent;
+            position: fixed;
+            top: 0;
+            z-index: 1001;
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: var(--primary);
+            width: 0%;
+            border-radius: 0 2px 2px 0;
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        .top-bar {
+            background: linear-gradient(90deg, #f26522, #ff7838);
+            color: #ffffff;
+            text-align: center;
+            padding: 8px 15px;
+            font-size: 0.85rem;
+            font-weight: 800;
+        }
+
+        header {
+            background: var(--header-bg);
+            backdrop-filter: blur(12px);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .logo-svg {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-svg svg {
+            width: 55px;
+            height: 55px;
+            filter: drop-shadow(0 4px 8px rgba(242, 101, 34, 0.3));
+        }
+
+        .logo-text h1 {
+            font-size: 1.3rem;
+            color: var(--text-main);
+            font-weight: 900;
+            line-height: 1.1;
+        }
+
+        .logo-text span {
+            font-size: 0.8rem;
+            color: var(--primary);
+            font-weight: 700;
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .theme-toggle {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-call-nav {
+            background-color: var(--primary);
+            color: #ffffff;
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 0.85rem;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 80px 5% 70px;
+            text-align: center;
+            background: radial-gradient(circle at top center, rgba(242, 101, 34, 0.15) 0%, transparent 70%);
+        }
+
+        .hero-badge {
+            background: var(--badge-bg);
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 800;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .hero h2 {
+            font-size: 2.8rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+
+        .typing-text {
+            color: var(--primary);
+            border-left: 3px solid var(--primary);
+            padding-left: 5px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            max-width: 750px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary, .btn-whatsapp, .btn-secondary {
+            padding: 12px 28px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary { background-color: var(--primary); color: #ffffff; }
+        .btn-whatsapp { background-color: #25d366; color: #ffffff; }
+        .btn-secondary { background-color: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-color); }
+
+        /* Stats Bar */
+        .stats-section {
+            background: var(--bg-card);
+            border-y: 1px solid var(--border-color);
+            padding: 30px 5%;
+            margin-bottom: 40px;
+        }
+
+        .stats-grid {
+            display: flex;
+            justify-content: space-around;
+            max-width: 1100px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            gap: 20px;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            font-weight: 900;
+        }
+
+        .stat-item p {
+            color: var(--text-muted);
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        /* Products Catalog Section */
+        .products-section {
+            padding: 40px 5%;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .filter-btns {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .product-card i.prod-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .product-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .product-card p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+        }
+
+        .btn-add-cart {
+            background: var(--badge-bg);
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 800;
+            width: 100%;
+        }
+
+        .btn-add-cart:hover {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        /* Cart Box */
+        .cart-box {
+            background: var(--bg-card);
+            border: 1px solid var(--primary);
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .cart-items {
+            list-style: none;
+            margin: 15px 0;
+        }
+
+        .cart-items li {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.95rem;
+        }
+
+        .cart-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* Paint Calculator */
+        .calc-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 30px;
+            max-width: 800px;
+            margin: 40px auto;
+            box-shadow: var(--shadow);
+        }
+
+        .calc-inputs {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .calc-inputs input {
+            flex: 1;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-main);
+            color: var(--text-main);
+            font-weight: 700;
+            min-width: 200px;
+        }
+
+        .calc-result {
+            background: var(--badge-bg);
+            border: 1px solid var(--primary);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 800;
+            color: var(--primary);
+            display: none;
+        }
+
+        /* FAQ Accordion */
+        .faq-section {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 5%;
+        }
+
+        .faq-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 18px 20px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-answer {
+            padding: 0 20px 18px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            display: none;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 40px 5%;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .test-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 25px;
+            border-radius: 16px;
+        }
+
+        .test-card .stars {
+            color: #f59e0b;
+            margin-bottom: 10px;
+        }
+
+        /* Social Proof Toast Popup */
+        .toast-popup {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--primary);
+            border-radius: 12px;
+            padding: 12px 20px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 998;
+            transform: translateY(150%);
+            transition: transform 0.5s ease;
+        }
+
+        .toast-popup.show {
+            transform: translateY(0);
+        }
+
+        /* Floating Quick Action Bar */
+        .floating-quick-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--bg-card);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px;
+            z-index: 999;
+        }
+
+        .quick-action-btn {
+            flex: 1;
+            margin: 0 5px;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-quick-call { background: var(--primary); color: #fff; }
+        .btn-quick-wa { background: #25d366; color: #fff; }
+
+        .section-header {
+            text-align: center;
+            margin: 40px 0 25px;
+        }
+
+        .section-header h2 { font-size: 2.1rem; font-weight: 900; }
+        .section-header .line { width: 60px; height: 4px; background: var(--primary); margin: 10px auto; border-radius: 2px; }
+
+        /* Map Section */
+        .map-container {
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+            margin-top: 20px;
+        }
+
+        footer {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border-color);
+            padding: 40px 5% 80px;
+            text-align: center;
+        }
+
+        .footer-credits-box {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .credit-badge {
+            background: var(--badge-bg);
+            border: 1px solid var(--primary);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 800;
+        }
+
+        @media print {
+            header, .hero, .stats-section, .filter-btns, .calc-section, .faq-section, .testimonials, #location, .floating-quick-bar, footer, .toast-popup {
+                display: none !important;
+            }
+            .cart-box {
+                border: none;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
+
+    <div class="top-bar">
+        🔥 عرض خاص: خصم 10% على كافة أنواع الدهانات المعتمدة للطلبات أكثر من 10,000 ج.م!
+    </div>
+
+    <header>
+        <nav>
+            <a href="#" class="logo-svg">
+                <svg viewBox="0 0 500 500" width="50" height="50">
+                    <circle cx="250" cy="250" r="230" fill="#121824" stroke="#f26522" stroke-width="16" />
+                    <rect x="180" y="100" width="140" height="40" rx="10" fill="#f26522" />
+                    <path d="M 320 120 L 370 120 L 370 200 L 260 200 L 260 250" fill="none" stroke="#e2e8f0" stroke-width="14" />
+                    <text x="250" y="380" font-family="'Cairo'" font-weight="900" font-size="42" fill="#ffffff" text-anchor="middle">الحرباوي</text>
+                </svg>
+                <div class="logo-text">
+                    <h1>مؤسسة الحرباوي</h1>
+                    <span>دهانات • كهرباء • مواد بناء</span>
+                </div>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#catalog">المنتجات</a></li>
+                <li><a href="#calc">حاسبة الكميات</a></li>
+                <li><a href="#faq">الأسئلة الشائعة</a></li>
+                <li><a href="#location">موقعنا</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" onclick="toggleTheme()"><i class="fas fa-sun" id="themeIcon"></i></button>
+                <a href="tel:01007978423" class="btn-call-nav"><i class="fas fa-phone"></i> 01007978423</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <span class="hero-badge"><i class="fas fa-user-shield"></i> تحت إدارة أ. رمضان الحرباوي</span>
+        <h2>تأسيس و<span class="typing-text" id="typewriter"></span></h2>
+        <p>نوفر لك كافة احتياجاتك من دهانات حديثة، أدوات ومستلزمات كهربائية، بالإضافة إلى حديد التسليح ومواد البناء الأساسية في مكان واحد بالإسكندرية وبرج العرب.</p>
+        <div class="hero-btns">
+            <a href="tel:01007978423" class="btn-primary"><i class="fas fa-phone-alt"></i> اتصل الآن: 01007978423</a>
+            <a href="https://wa.me/201007978423" target="_blank" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> تواصل عبر الواتساب</a>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3>+15</h3>
+                <p>عاماً من الخبرة</p>
+            </div>
+            <div class="stat-item">
+                <h3>+1200</h3>
+                <p>مشروع تم توريده</p>
+            </div>
+            <div class="stat-item">
+                <h3>100%</h3>
+                <p>خامات أصلية ومعتمدة</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Filter Catalog & Cart -->
+    <section class="products-section" id="catalog">
+        <div class="section-header">
+            <h2>كتالوج الخامات وتجميع المقايسة</h2>
+            <p>اختر الخامات المطلوبة وأضفها لسلة المقايسة السريعة</p>
+            <div class="line"></div>
+        </div>
+
+        <div class="filter-btns">
+            <button class="filter-btn active" onclick="filterProducts('all')">الكل</button>
+            <button class="filter-btn" onclick="filterProducts('paints')">الدهانات</button>
+            <button class="filter-btn" onclick="filterProducts('electric')">الأدوات الكهربائية</button>
+            <button class="filter-btn" onclick="filterProducts('build')">حديد ومواد بناء</button>
+        </div>
+
+        <div class="products-grid">
+            <div class="product-card" data-cat="paints">
+                <i class="fas fa-paint-can prod-icon"></i>
+                <h4>دهانات بلاستيك معتمدة</h4>
+                <p>أعلى جودة للغسيل والمقاومة للرطوبة</p>
+                <button class="btn-add-cart" onclick="addToCart('دهانات بلاستيك معتمدة')">+ إضافة للمقايسة</button>
+            </div>
+            <div class="product-card" data-cat="paints">
+                <i class="fas fa-brush prod-icon"></i>
+                <h4>دهانات ديكورية (قطيفة/ترخيم)</h4>
+                <p>تشكيلة ألوان حديثة بأسلوب عصري</p>
+                <button class="btn-add-cart" onclick="addToCart('دهانات ديكورية قطيفة')">+ إضافة للمقايسة</button>
+            </div>
+            <div class="product-card" data-cat="electric">
+                <i class="fas fa-plug prod-icon"></i>
+                <h4>أسلاك ومفاتيح معتمدة</h4>
+                <p>تأسيس كهرباء بأعلى معايير الأمان</p>
+                <button class="btn-add-cart" onclick="addToCart('أسلاك ومفاتيح معتمدة')">+ إضافة للمقايسة</button>
+            </div>
+            <div class="product-card" data-cat="electric">
+                <i class="fas fa-lightbulb prod-icon"></i>
+                <h4>إضاءات وسبوتات LED</h4>
+                <p>إضاءات موفرة للطاقة وضمان طويل</p>
+                <button class="btn-add-cart" onclick="addToCart('إضاءات سبوتات LED')">+ إضافة للمقايسة</button>
+            </div>
+            <div class="product-card" data-cat="build">
+                <i class="fas fa-cubes prod-icon"></i>
+                <h4>حديد تسليح عالي الصلابة</h4>
+                <p>توريد لكافة المساحات والمشاريع</p>
+                <button class="btn-add-cart" onclick="addToCart('حديد تسليح')">+ إضافة للمقايسة</button>
+            </div>
+            <div class="product-card" data-cat="build">
+                <i class="fas fa-dumpster prod-icon"></i>
+                <h4>أسمنت ومواد تأسيس بناء</h4>
+                <p>خامات بناء ومونة أصلية 100%</p>
+                <button class="btn-add-cart" onclick="addToCart('أسمنت ومواد بناء')">+ إضافة للمقايسة</button>
+            </div>
+        </div>
+
+        <!-- Cart Box -->
+        <div class="cart-box">
+            <h4><i class="fas fa-shopping-cart" style="color:var(--primary);"></i> الخامات المحددة للمقايسة:</h4>
+            <ul class="cart-items" id="cartList">
+                <li style="color:var(--text-muted);">لم يتم إضافة أي خامات بعد.</li>
+            </ul>
+            <div class="cart-actions">
+                <button class="btn-whatsapp" style="flex:2; justify-content:center;" onclick="sendCartWhatsApp()"><i class="fab fa-whatsapp"></i> إرسال المقايسة عبر الواتساب</button>
+                <button class="btn-secondary" style="flex:1; justify-content:center;" onclick="window.print()"><i class="fas fa-print"></i> طباعة المقايسة</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Paint Calculator -->
+    <section class="calc-section" id="calc">
+        <div class="section-header" style="margin-top: 0;">
+            <h2>حاسبة كميات الدهانات التقديرية</h2>
+            <p>أدخل مساحة الشقة أو الغرف بالمتر المربع للحصول على حساب تقريبي</p>
+            <div class="line"></div>
+        </div>
+        <div class="calc-inputs">
+            <input type="number" id="areaInput" placeholder="أدخل المساحة بالمتر المربع (مثال: 100)">
+            <button class="btn-primary" onclick="calculatePaints()"><i class="fas fa-calculator"></i> احسب الآن</button>
+        </div>
+        <div class="calc-result" id="calcResult"></div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section" id="faq">
+        <div class="section-header">
+            <h2>الأسئلة الشائعة</h2>
+            <p>إجابات على أهم تساؤلات عملائنا</p>
+            <div class="line"></div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <span>هل توفرون خدمة التوصيل للمواقع والمشاريع؟</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">نعم، نوفر خدمة التوصيل المباشر لكافة مناطق برج العرب والإسكندرية والمناطق المجاورة بأسرع وقت.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <span>هل المنتجات والدهانات معتمدة ولها ضمان؟</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">جميع الخامات والمنتجات المتاحة لدينا أصلية 100% وموردة من كبرى الشركات المعترف بها مع ضمان الجودة.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <span>هل توجد خصومات إضافية على الكميات الكبيرة والمشاريع؟</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">بالتأكيد، نوفر أسعاراً خاصة وتنافسية جداً لطلبات الجملة والمشاريع وتجهيز الشقق الكاملة.</div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="testimonials">
+        <div class="section-header">
+            <h2>آراء وتقييمات العملاء</h2>
+            <p>ثقة عملاؤنا هي سر نجاحنا بالإسكندرية وبرج العرب</p>
+            <div class="line"></div>
+        </div>
+        <div class="test-grid">
+            <div class="test-card">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p>"تعامل راقي جداً وخامات الدهانات والكهرباء أصلية والتوصيل كان سريع جداً لبرج العرب."</p>
+                <h5 style="margin-top:10px; color:var(--primary);">- م. أحمد سعيد</h5>
+            </div>
+            <div class="test-card">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p>"أفضل أسعار لمواد البناء والحديد تحت إشراف الحاج رمضان، مصداقية وجودة ممتازة."</p>
+                <h5 style="margin-top:10px; color:var(--primary);">- الحاج محمود العبد</h5>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map & Location Section -->
+    <section style="padding:0 5% 60px; max-width:1300px; margin:0 auto;" id="location">
+        <div class="section-header">
+            <h2>موقع الفرع على الخريطة</h2>
+            <p>تفضل بزيارتنا في مقر المؤسسة بمدينة برج العرب</p>
+            <div class="line"></div>
+        </div>
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d110000!2d29.58!3d30.9!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzDCsDU0JzAwLjAiTiAyOcKwMzUnMDAuMCJF!5e0!3m2!1sar!2seg!4v1620000000000" width="100%" height="320" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </section>
+
+    <!-- Floating Toast Popup -->
+    <div class="toast-popup" id="toast">
+        <i class="fas fa-check-circle" style="color: #25d366; font-size: 1.4rem;"></i>
+        <div>
+            <div style="font-weight: 800; font-size: 0.85rem;" id="toastName">عميل من برج العرب</div>
+            <div style="font-size: 0.75rem; color: var(--text-muted);" id="toastAction">قام بطلب مقايسة دهانات الآن</div>
+        </div>
+    </div>
+
+    <!-- Floating Action Bar for Mobile -->
+    <div class="floating-quick-bar">
+        <a href="tel:01007978423" class="quick-action-btn btn-quick-call"><i class="fas fa-phone-alt"></i> اتصل الآن</a>
+        <a href="https://wa.me/201007978423" target="_blank" class="quick-action-btn btn-quick-wa"><i class="fab fa-whatsapp"></i> واتساب</a>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <h3 style="color: var(--text-main);">مؤسسة الحرباوي</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">دهانات | أدوات كهربائية | حديد ومواد بناء متكاملة</p>
+        <div class="footer-credits-box">
+            <div class="credit-badge"><i class="fas fa-user-tie"></i> تحت إدارة: <strong>أ. رمضان الحرباوي</strong></div>
+            <div class="credit-badge"><i class="fas fa-code"></i> بتطوير: <strong>محمد رمضان الحرباوي</strong></div>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 15px;">&copy; 2026 جميع الحقوق محفوظة لمؤسسة الحرباوي.</p>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Typing Effect
+        const words = ["تشطيب متكامل بأعلى معايير الجودة", "دهانات حديثة بأحدث كمبيوتر ألوان", "تأسيس كهرباء ومواد بناء أصلية 100%"];
+        let i = 0, timer;
+        function typingEffect() {
+            let word = words[i].split("");
+            var loopTyping = function() {
+                if (word.length > 0) {
+                    document.getElementById('typewriter').innerHTML += word.shift();
+                } else {
+                    setTimeout(deletingEffect, 2000);
+                    return false;
+                }
+                timer = setTimeout(loopTyping, 70);
+            };
+            loopTyping();
+        }
+        function deletingEffect() {
+            let word = words[i].split("");
+            var loopDeleting = function() {
+                if (word.length > 0) {
+                    word.pop();
+                    document.getElementById('typewriter').innerHTML = word.join("");
+                } else {
+                    i = (words.length > (i + 1)) ? i + 1 : 0;
+                    setTimeout(typingEffect, 500);
+                    return false;
+                }
+                timer = setTimeout(loopDeleting, 40);
+            };
+            loopDeleting();
+        }
+        typingEffect();
+
+        // Product Filtering
+        function filterProducts(cat) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            document.querySelectorAll('.product-card').forEach(card => {
+                if(cat === 'all' || card.getAttribute('data-cat') === cat) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Quick Cart System
+        let cart = [];
+        function addToCart(item) {
+            cart.push(item);
+            updateCartUI();
+        }
+        function updateCartUI() {
+            const list = document.getElementById('cartList');
+            if(cart.length === 0) {
+                list.innerHTML = '<li style="color:var(--text-muted);">لم يتم إضافة أي خامات بعد.</li>';
+                return;
+            }
+            list.innerHTML = '';
+            cart.forEach((prod, index) => {
+                list.innerHTML += `<li><span>${prod}</span> <i class="fas fa-trash" style="color:#ef4444; cursor:pointer;" onclick="removeFromCart(${index})"></i></li>`;
+            });
+        }
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+        function sendCartWhatsApp() {
+            if(cart.length === 0) {
+                alert('برجاء اختيار خامات أولاً لإرسال المقايسة!');
+                return;
+            }
+            const text = `السلام عليكم ورحمة الله، أرغب في الاستفسار عن طلبية الخامات التالية:%0A- ` + cart.join('%0A- ');
+            window.open(`https://wa.me/201007978423?text=${text}`, '_blank');
+        }
+
+        // Paint Calculator Logic
+        function calculatePaints() {
+            const area = parseFloat(document.getElementById('areaInput').value);
+            const resultBox = document.getElementById('calcResult');
+            if(!area || area <= 0) {
+                alert('برجاء إدخال مساحة صالحة بالمتر المربع');
+                return;
+            }
+            const buckets = Math.ceil((area * 2.5) / 100); 
+            const putty = Math.ceil(area / 15);
+            resultBox.style.display = 'block';
+            resultBox.innerHTML = `تحتاج تقريبياً لـ: <strong>${buckets} بستلة دهان</strong> و <strong>${putty} شكارة معجون</strong> لتغطية هذه المساحة.`;
+        }
+
+        // FAQ Toggle
+        function toggleFaq(element) {
+            const answer = element.nextElementSibling;
+            const icon = element.querySelector('i');
+            if (answer.style.display === "block") {
+                answer.style.display = "none";
+                icon.className = "fas fa-chevron-down";
+            } else {
+                answer.style.display = "block";
+                icon.className = "fas fa-chevron-up";
+            }
+        }
+
+        // Social Proof Notifications Dynamic
+        const notifications = [
+            { name: "عميل من برج العرب", act: "طلب مقايسة دهانات قبل قليل" },
+            { name: "مقاول من العامرية", act: "استفسر عن أسعار حديد التسليح" },
+            { name: "عميل من الإسكندرية", act: "أضاف مستلزمات كهرباء للسلة" }
+        ];
+        let notifIdx = 0;
+        setInterval(() => {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastName').innerText = notifications[notifIdx].name;
+            document.getElementById('toastAction').innerText = notifications[notifIdx].act;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 4000);
+            notifIdx = (notifIdx + 1) % notifications.length;
+        }, 12000);
+
+        // Scroll Progress
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            document.getElementById("progressBar").style.width = ((winScroll / height) * 100) + "%";
+        };
+
+        // Theme Toggle
+        function toggleTheme() {
+            const html = document.documentElement;
+            const themeIcon = document.getElementById('themeIcon');
+            if (html.getAttribute('data-theme') === 'dark') {
+                html.setAttribute('data-theme', 'light');
+                themeIcon.className = 'fas fa-moon';
+            } else {
+                html.setAttribute('data-theme', 'dark');
+                themeIcon.className = 'fas fa-sun';
+            }
+        }
+    </script>
+</body>
+</html>
